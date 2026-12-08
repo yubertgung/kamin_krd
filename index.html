@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Камины, которые создают уют — готовые модели и проекты на заказ</title>
+<meta name="description" content="Премиальные камины: готовые модели и индивидуальные проекты. Собственное производство, гарантия, доставка и монтаж.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ===== НАСТРОЙКИ: цвета ===== */
+:root{
+
+  --bg:#0d0c0b; --bg2:#151311; --card:#1a1714; --line:#2c2722;
+  --text:#ece6dd; --muted:#a39a8d;
+  --fire:#d98a3d; --gold:#e3b365; --copper:#b8693a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;font-weight:300;line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.1;letter-spacing:.01em}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,92%);margin:0 auto}
+section{padding:110px 0}
+.eyebrow{font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;display:block}
+.title{font-size:clamp(2.1rem,4.5vw,3.4rem);margin-bottom:56px}
+.btn{display:inline-block;padding:17px 38px;border:1px solid var(--gold);color:#17110a;background:linear-gradient(135deg,var(--gold),var(--fire));font-weight:500;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem;transition:.35s;cursor:pointer;font-family:inherit}
+.btn:hover{box-shadow:0 0 40px rgba(217,138,61,.45);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--text);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold);box-shadow:none}
+
+/* header */
+header{position:fixed;inset:0 0 auto 0;z-index:50;padding:20px 0;transition:.3s}
+header.solid{background:rgba(13,12,11,.92);backdrop-filter:blur(10px);padding:14px 0;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Cormorant Garamond",serif;font-size:1.6rem;font-weight:700;color:var(--gold);letter-spacing:.08em}
+nav{display:flex;gap:34px;font-size:.85rem;letter-spacing:.06em;color:var(--muted)}
+nav a:hover{color:var(--gold)}
+
+/* hero */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;padding:140px 0 90px;
+  background:linear-gradient(90deg,rgba(13,12,11,.92) 0%,rgba(13,12,11,.6) 55%,rgba(13,12,11,.3) 100%),radial-gradient(circle at 70% 60%,#4a2410,#0d0c0b 70%)}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:180px;background:linear-gradient(transparent,var(--bg))}
+.hero .glow{position:absolute;right:8%;bottom:12%;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(217,138,61,.28),transparent 65%);animation:flicker 4s ease-in-out infinite;pointer-events:none}
+@keyframes flicker{0%,100%{opacity:.7;transform:scale(1)}30%{opacity:1;transform:scale(1.06)}60%{opacity:.8;transform:scale(.97)}}
+.hero .wrap{position:relative;z-index:2}
+.hero h1{font-size:clamp(2.8rem,7.5vw,6rem);max-width:780px;margin-bottom:28px}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero p{font-size:clamp(1.05rem,2vw,1.3rem);max-width:560px;color:#cfc6b8;margin-bottom:44px}
+
+/* catalog */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.card{background:var(--card);border:1px solid var(--line);overflow:hidden;transition:.4s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-8px);border-color:var(--copper);box-shadow:0 22px 50px rgba(0,0,0,.5)}
+.card .ph{aspect-ratio:4/5;background-size:cover!important;background-position:center!important;transition:.6s}
+.card:hover .ph{transform:scale(1.06)}
+.card .ph-w{overflow:hidden}
+.card .body{padding:24px 22px 28px}
+.card h3{font-size:1.55rem;margin-bottom:8px}
+.card p{font-size:.88rem;color:var(--muted);margin-bottom:16px}
+.card .more{font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.p1{background:linear-gradient(160deg,#5a2d12,#1a1714)}
+.p2{background:linear-gradient(160deg,#3a3a40,#1a1714)}
+.p3{background:linear-gradient(160deg,#6a5236,#1a1714)}
+.p4{background:linear-gradient(160deg,#2c2c2c,#1a1714)}
+
+/* заглушки фото */
+.ph,.why-img,.hero-ph{display:grid;place-items:center;text-align:center}
+.ph::after,.why-img::after,.hero-ph::after{content:"Здесь будет фото";font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(236,230,221,.45);padding:10px 14px;border:1px dashed rgba(227,179,101,.4)}
+.hero-ph{position:absolute;right:6%;top:50%;transform:translateY(-45%);width:min(32vw,420px);aspect-ratio:4/5;z-index:1;background:linear-gradient(160deg,rgba(90,45,18,.55),rgba(26,23,20,.4));border:1px solid var(--line)}
+
+/* why */
+.why{background:var(--bg2);position:relative}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.why-img{aspect-ratio:4/5;background:linear-gradient(160deg,#5a2d12,#151311);border:1px solid var(--line);position:relative}
+.why-img::before{content:"";position:absolute;inset:16px -16px -16px 16px;border:1px solid var(--copper);z-index:-1}
+.feat{display:flex;gap:24px;padding:28px 0;border-top:1px solid var(--line)}
+.feat:last-child{border-bottom:1px solid var(--line)}
+.feat .n{font-family:"Cormorant Garamond",serif;font-size:2.4rem;color:var(--copper);line-height:1}
+.feat h3{font-size:1.5rem;margin-bottom:6px}
+.feat p{color:var(--muted);font-size:.95rem}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.step{padding:0 26px 0 0;position:relative}
+.step .dot{width:54px;height:54px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:1.5rem;color:var(--gold);background:var(--bg);position:relative;z-index:2;margin-bottom:24px}
+.step::before{content:"";position:absolute;top:27px;left:54px;right:0;height:1px;background:linear-gradient(90deg,var(--copper),var(--line))}
+.step:last-child::before{display:none}
+.step h3{font-size:1.5rem;margin-bottom:8px}
+.step p{color:var(--muted);font-size:.9rem}
+
+/* contact */
+.contact{text-align:center;background:radial-gradient(circle at 50% 100%,#3a1c0c,#0d0c0b 70%)}
+.contact .title{margin-bottom:20px}
+.contact p{color:var(--muted);max-width:520px;margin:0 auto 40px}
+.cbtns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.cbtns a{display:inline-flex;align-items:center;gap:12px;padding:17px 34px;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--gold);transition:.35s;font-weight:500}
+.cbtns a:hover{background:var(--gold);color:#17110a;box-shadow:0 0 36px rgba(217,138,61,.4)}
+.cbtns svg{width:20px;height:20px;fill:currentColor}
+footer{padding:34px 0;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:.8rem}
+
+.rv{opacity:0;transform:translateY(30px);transition:1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:980px){
+  .hero-ph{display:none}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .why-grid{grid-template-columns:1fr;gap:50px}
+  .why-img{max-width:480px;aspect-ratio:4/3}
+  .steps{grid-template-columns:1fr 1fr;row-gap:44px}
+  .step:nth-child(2)::before{display:none}
+}
+@media(max-width:600px){
+  section{padding:76px 0}
+  nav{display:none}
+  .hero{padding-top:120px}
+  .hero .glow{width:260px;height:260px;right:-60px}
+  .grid{grid-template-columns:1fr;gap:18px}
+  .card .ph{aspect-ratio:4/3}
+  .steps{grid-template-columns:1fr;row-gap:0}
+  .step{padding:0 0 36px 76px;min-height:90px}
+  .step .dot{position:absolute;left:0;top:0;margin:0}
+  .step::before{display:block!important;top:54px;bottom:0;left:27px;right:auto;width:1px;height:auto;background:linear-gradient(var(--copper),var(--line))}
+  .step:last-child::before{display:none!important}
+  .btn,.cbtns a{width:100%;justify-content:center;text-align:center}
+  .why-img::before{display:none}
+}
+@media(prefers-reduced-motion:reduce){.rv{transition:none;opacity:1;transform:none}.glow{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header id="hd">
+  <div class="wrap">
+    <a href="#top" class="logo">ОГОНЬ&nbsp;&amp;&nbsp;ДОМ</a>
+    <nav>
+      <a href="#catalog">Каталог</a>
+      <a href="#why">Почему мы</a>
+      <a href="#order">Как заказать</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-ph"></div>
+    <div class="glow"></div>
+    <div class="wrap">
+      <span class="eyebrow">Камины · Порталы · Топки</span>
+      <h1>Камины, которые создают <em>уют</em></h1>
+      <p>Готовые модели и индивидуальные проекты на заказ. Премиальное качество.</p>
+      <a href="#contact" class="btn">Подобрать камин</a>
+    </div>
+  </section>
+
+  <section id="catalog">
+    <div class="wrap">
+      <span class="eyebrow rv">Каталог</span>
+      <h2 class="title rv">Найдите свой огонь</h2>
+      <div class="grid">
+        <a href="#contact" class="card rv"><div class="ph-w"><div class="ph p1"></div></div><div class="body"><h3>Дровяные</h3><p>Живое пламя, треск поленьев и тепло, которое чувствуется всем домом.</p><span class="more">Подробнее →</span></div></a>
+        <a href="#contact" class="card rv"><div class="ph-w"><div class="ph p2"></div></div><div class="body"><h3>Электрические</h3><p>Реалистичный огонь без дымохода — для квартир и любых интерьеров.</p><span class="more">Подробнее →</span></div></a>
+        <a href="#contact" class="card rv"><div class="ph-w"><div class="ph p3"></div></div><div class="body"><h3>Классические</h3><p>Порталы из натурального камня и дерева с вековой эстетикой.</p><span class="more">Подробнее →</span></div></a>
+        <a href="#contact" class="card rv"><div class="ph-w"><div class="ph p4"></div></div><div class="body"><h3>Современные</h3><p>Лаконичные линии, панорамные топки, минимализм и стекло.</p><span class="more">Подробнее →</span></div></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="why" class="why">
+    <div class="wrap why-grid">
+      <div class="why-img rv"></div>
+      <div>
+        <span class="eyebrow rv">Почему мы</span>
+        <h2 class="title rv" style="margin-bottom:34px">Камин, в котором мы уверены</h2>
+        <div class="feat rv"><span class="n">01</span><div><h3>Собственное производство</h3><p>Контролируем каждый этап — от выбора материалов до финишной отделки. Работаем по вашим чертежам и размерам.</p></div></div>
+        <div class="feat rv"><span class="n">02</span><div><h3>Гарантия</h3><p>Письменная гарантия на конструкцию и топку, а также сервисное сопровождение после установки.</p></div></div>
+        <div class="feat rv"><span class="n">03</span><div><h3>Доставка и монтаж</h3><p>Привезём бережно и установим «под ключ»: дымоход, подключение, отделка и инструктаж.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="order">
+    <div class="wrap">
+      <span class="eyebrow rv">Как заказать</span>
+      <h2 class="title rv">Четыре шага до тепла</h2>
+      <div class="steps">
+        <div class="step rv"><div class="dot">1</div><h3>Заявка</h3><p>Расскажите о доме и пожеланиях — подберём модель или обсудим проект.</p></div>
+        <div class="step rv"><div class="dot">2</div><h3>Замер</h3><p>Мастер приедет на объект, снимет размеры и согласует решение.</p></div>
+        <div class="step rv"><div class="dot">3</div><h3>Изготовление</h3><p>Производим камин на собственной площадке с контролем качества.</p></div>
+        <div class="step rv"><div class="dot">4</div><h3>Установка</h3><p>Доставляем, монтируем и передаём готовый камин вместе с гарантией.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <span class="eyebrow rv">Связаться с нами</span>
+      <h2 class="title rv">Подберём камин для вашего дома</h2>
+      <p class="rv">Напишите нам в удобный мессенджер — ответим в течение часа и предложим варианты под ваш интерьер и бюджет.</p>
+      <div class="cbtns rv">
+        <!-- Замените номер и логин на реальные -->
+        <a href="https://wa.me/79990000000?text=Здравствуйте!%20Хочу%20подобрать%20камин" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.600-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.800s.7-2 .9-2.300c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.200.1.300 0 .500l-.4.600-.3.300c-.1.100-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.100 1 2.100 1.300 2.400 1.400.3.100.5.100.6-.1l.9-1.100c.2-.3.400-.2.600-.1l1.900.9c.3.100.5.200.5.300.1.200.1.800-.1 1.300Z"/></svg>WhatsApp</a>
+        <a href="https://t.me/username" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M21.900 4.300 18.700 19.500c-.2 1.100-.9 1.300-1.800.8l-5-3.700-2.400 2.300c-.3.300-.5.500-1 .500l.4-5.100 9.300-8.400c.4-.4-.1-.6-.6-.2L6.100 13.200 1.200 11.700c-1.100-.3-1.100-1.100.2-1.600L20.500 2.700c.9-.3 1.700.2 1.400 1.600Z"/></svg>Telegram</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Огонь &amp; Дом. Камины на заказ и готовые модели.</div>
+</footer>
+
+<script>
+  const hd=document.getElementById('hd');
+  addEventListener('scroll',()=>hd.classList.toggle('solid',scrollY>40),{passive:true});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*90+'ms';io.observe(el)});
+</script>
+</body>
+</html>
